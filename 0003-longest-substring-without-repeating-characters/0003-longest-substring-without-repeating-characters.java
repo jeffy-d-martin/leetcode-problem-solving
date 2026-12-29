@@ -1,30 +1,19 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        int answer = 0;
-
-        for(int left = 0 , right = 0 ; right < s.length() ; right++){
-            
-            if(!isValid(left , right , s)){
-                left++;
-            }
-
-            int len = right - left + 1;
-
-            if(len > answer) answer = len;
-        }
-
-        return answer;
-    }
-
-    private boolean isValid(int left , int right , String s){
+        int ans = 0;
         int [] freq = new int [256];
+        int N = s.length();
 
-
-        for(int i = left ; i <= right ; i++){
-            if(freq[s.charAt(i)] == 1) return false;
-            freq[s.charAt(i)]++; 
+        for(int left = 0 , right = 0 ; right < N ; right++){
+            if(freq[s.charAt(right)] != 0){
+                while(freq[s.charAt(right)] != 0){
+                    freq[s.charAt(left++)]--;
+                }
+            }
+            if(right - left + 1 > ans) ans = right - left + 1;
+            freq[s.charAt(right)]++;
         }
 
-        return true;
+        return ans;
     }
 }
