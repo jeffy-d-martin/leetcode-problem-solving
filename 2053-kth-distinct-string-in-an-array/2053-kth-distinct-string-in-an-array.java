@@ -3,6 +3,7 @@ class Solution {
         for(int i = 0 ; i < arr.length ; i++){
             boolean isR = false;
             for(int j = i + 1 ; j < arr.length ; j++){
+                if(arr[i].equals("0"))break;
                 if(arr[i].equals(arr[j])){
                     arr[j] = "0";
                     isR = true;
